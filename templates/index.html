@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Financial Credit Scoring System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            margin: 0;
+            padding: 30px;
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            color: #222;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #164e63;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #0f766e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #115e59;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e0f2fe;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Financial Credit Scoring System</h1>
+
+    <p>Predict customer credit default risk using Machine Learning</p>
+
+    <form action="/predict" method="POST">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Credit Utilization</label>
+                <input type="number" step="any"
+                name="RevolvingUtilizationOfUnsecuredLines" required>
+            </div>
+
+            <div>
+                <label>Age</label>
+                <input type="number" name="age" min="18" required>
+            </div>
+
+            <div>
+                <label>30–59 Days Past Due</label>
+                <input type="number"
+                name="NumberOfTime30-59DaysPastDueNotWorse" required>
+            </div>
+
+            <div>
+                <label>Debt Ratio</label>
+                <input type="number" step="any"
+                name="DebtRatio" required>
+            </div>
+
+            <div>
+                <label>Monthly Income</label>
+                <input type="number" step="any"
+                name="MonthlyIncome" required>
+            </div>
+
+            <div>
+                <label>Open Credit Lines and Loans</label>
+                <input type="number"
+                name="NumberOfOpenCreditLinesAndLoans" required>
+            </div>
+
+            <div>
+                <label>90+ Days Past Due</label>
+                <input type="number"
+                name="NumberOfTimes90DaysLate" required>
+            </div>
+
+            <div>
+                <label>Real Estate Loans</label>
+                <input type="number"
+                name="NumberRealEstateLoansOrLines" required>
+            </div>
+
+            <div>
+                <label>60–89 Days Past Due</label>
+                <input type="number"
+                name="NumberOfTime60-89DaysPastDueNotWorse" required>
+            </div>
+
+            <div>
+                <label>Number of Dependents</label>
+                <input type="number" step="any"
+                name="NumberOfDependents" required>
+            </div>
+
+        </div>
+
+        <button type="submit">Predict Credit Risk</button>
+
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h2>Prediction: {{ prediction }}</h2>
+        <h3>Estimated Default Probability: {{ probability }}%</h3>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">
+        <h3>Error: {{ error }}</h3>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
